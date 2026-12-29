@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="A Wordle-style guessing game using the eight words of Bab.">
   <meta name="theme-color" content="#171d83">
-  <title>Wordle — Bab</title>
+  <title>Wordle - Bab</title>
   <link rel="stylesheet" href="../site.css">
 </head>
 <body>
@@ -21,12 +21,11 @@
   </header>
 
   <main>
-    <h1>Bab Wordle</h1>
+    <h1>abab .wordle.</h1>
     <p class="intro">Find the hidden Bab word in six guesses. Every valid Bab word can be used as a guess, even when it has a different number of letters from the answer.</p>
 
     <div class="wordle-meta" aria-live="polite">
       <span>Attempts remaining: <strong id="attemptsLeft">6</strong></span>
-      <span>Words: <strong>8</strong></span>
     </div>
 
     <section id="gameBoard" class="wordle-board" aria-label="Guess board"></section>
@@ -37,8 +36,8 @@
         <button class="wordle-key" type="button" data-key="b" aria-label="Enter b">b</button>
       </div>
       <div class="wordle-key-row">
-        <button class="wordle-key action" type="button" data-action="delete" aria-label="Delete last letter">ba aba</button>
-        <button class="wordle-key action" type="button" data-action="submit" aria-label="Submit guess">ba bab</button>
+        <button class="wordle-key action" type="button" data-action="delete" aria-label="Delete last letter">ba aba (Delete)</button>
+        <button class="wordle-key action" type="button" data-action="submit" aria-label="Submit guess">ba bab (Submit)</button>
       </div>
     </div>
 
@@ -51,9 +50,8 @@
     </div>
 
     <div class="actions">
-      <button class="button secondary" id="newGameButton" type="button">New game</button>
+      <button class="button secondary" id="newGameButton" type="button">ba bab .a a. (New game)</button>
     </div>
-    <p class="section-note">This game adapts the Wordle-style interaction described in <a href="https://www.freecodecamp.org/news/build-a-wordle-clone-in-javascript/" target="_blank" rel="noopener noreferrer">freeCodeCamp’s JavaScript Wordle tutorial</a> for Bab’s eight-word vocabulary.</p>
     <a class="back" href="../index.html">← Back to the Bab homepage</a>
   </main>
 
@@ -140,8 +138,6 @@
       setStatus("Last letter deleted.");
     }
 
-    // Standard duplicate-aware Wordle scoring, extended to allow guesses of
-    // different lengths. Green matches are consumed before orange matches.
     function scoreGuess(guess, target) {
       const result = Array(guess.length).fill("absent");
       const remaining = Object.create(null);
