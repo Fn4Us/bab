@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Test your understanding of Bab, the 8 Word Language.">
   <meta name="theme-color" content="#171d83">
-  <title>Language Quiz — Bab</title>
+  <title>Language Quiz - Bab</title>
   <link rel="stylesheet" href="../site.css">
 </head>
 <body>
@@ -22,7 +22,7 @@
 
   <main class="wide">
     <h1>Language Quiz</h1>
-    <p class="intro">Answer the thirteen questions below to test your understanding of Bab. All questions are required before your score can be calculated.</p>
+    <p class="intro">Answer the thirteen questions below to test your understanding of Bab. Don't look at the book or any other resources. You have 10 minutes to complete this quiz.</p>
 
     <form id="quizForm">
       <div class="quiz-list">
@@ -185,13 +185,13 @@
 
       let feedback;
       if (score === 0) {
-        feedback = "I don't think you read the book.";
+        feedback = "I don't think you read the book...";
       } else if (score < 6) {
         feedback = "You need to spend more time with the language. Try again.";
       } else if (score < 11) {
         feedback = "You are close to fluency. Review the material and try again.";
       } else {
-        feedback = "Excellent. You are now a speaker of Bab!";
+        feedback = "Excellent. You are now a fluent speaker of Bab!";
       }
 
       scoreText.textContent = `Your score: ${score}/13`;
