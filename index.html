@@ -1,105 +1,68 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="en">
 <head>
-    <title>Bab Quiz</title>
-    <style>
-body {
-background-image: url("sectioned-wall-of-bab.jpg");
-font-family: Helvetica;
-}
-
-#main {
-width: 80%;
-max-width: 950px;
-border: 1px gray solid;
-margin: auto;
-padding: 10px;
-background-color: white;
-border-radius: 10px;
-box-shadow: 0 4px 25px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
-}
-
-#header {
-margin-top: 0;
-border: 2px solid black;
-padding: 5px;
-height: 70px;
-background: rgb(231, 182, 19);
-color: black;
-text-align: center;
-border-radius: 10px;
-}
-
-label {
-display: block;
-}
-
-
-#left {
-float: left;
-padding: 20px;
-border-radius: 10px;
-width: 40%;
-height: 70px;
-background: rgb(231, 182, 19);
-color: black;
-border: 2px solid black;
-margin-top: 0;
-}
-
-#right {
-float: right;
-padding: 20px;
-border-radius: 10px;
-width: 40%;
-height: 70px;
-background: rgb(231, 182, 19);
-color: black;
-border: 2px solid black;
-margin-top: 0;
-}
-
-#wordle {
-margin-top: 0;
-border: 2px solid black;
-padding: 5px;
-height: 70px;
-background: rgb(231, 182, 19);
-color: black;
-text-align: center;
-border-radius: 10px;}
-
-#common {
-margin-top: 0;
-border: 2px solid black;
-padding: 5px;
-height: 70px;
-background: rgb(231, 182, 19);
-color: black;
-text-align: center;
-border-radius: 10px;}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="The official home of Bab, the 8 Word Language. Explore its dictionaries, quiz, and Unicode converter.">
+  <meta name="theme-color" content="#171d83">
+  <title>Bab — The 8 Word Language</title>
+  <link rel="stylesheet" href="site.css">
 </head>
 <body>
-<div id="main">
-<div id="header">
-<h2>Bab: The 8 Word Language ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ abab .bab.</h2>
-</div> 
-<h3>AAAAAA</h3>
-<div id="left">
-	<h3> left </h3>
-    </div>
-   <div id="right">
-   <h3> right </h3>
-   </div>
-<h1>‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ </h1>
-<div id="wordle">
-<h3> wordle </h3>
-</div>
-<h6></h6>
-<div id="common">
-<h3> common </h3>
-</div>
-   </div>
-    </body>
-    </html>
+  <header class="site-nav">
+    <a class="site-brand" href="index.html">Bab</a>
+    <nav class="site-links" aria-label="Main navigation">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="wordle/index.html">Wordle</a>
+      <a href="common/index.html">Dictionaries</a>
+      <a href="quiz/index.html">Quiz</a>
+      <a href="unicode/index.html">Unicode</a>
+    </nav>
+  </header>
+
+  <main class="wide">
+    <h1>Welcome to Bab</h1>
+    <p class="intro">Bab is a constructed language with its own vocabulary and grammatical structure. The resources below provide a place to explore the language, consult its dictionaries, and practise reading and writing it.</p>
+
+    <section aria-labelledby="resources-title">
+      <h2 id="resources-title">Language resources</h2>
+      <div class="resource-list">
+        <a class="dictionary" href="wordle/index.html">
+          <span><strong>Wordle</strong><small>A word-guessing game using Bab vocabulary.</small></span>
+          <span class="open">Play Wordle →</span>
+        </a>
+        <a class="dictionary" href="common/index.html">
+          <span><strong>Dictionaries</strong><small>Consult the Bab and English reference dictionaries.</small></span>
+          <span class="open">Browse dictionaries →</span>
+        </a>
+        <a class="dictionary" href="quiz/index.html">
+          <span><strong>Language quiz</strong><small>Test your understanding of Bab vocabulary and grammar.</small></span>
+          <span class="open">Take the quiz →</span>
+        </a>
+        <a class="dictionary" href="unicode/index.html">
+          <span><strong>Unicode converter</strong><small>Convert Latin-script Bab text into the available Unicode forms.</small></span>
+          <span class="open">Open converter →</span>
+        </a>
+      </div>
+    </section>
+
+    <section aria-labelledby="about-title">
+      <h2 id="about-title">The book</h2>
+      <p class="intro">The book introduces Bab and serves as a guide to its vocabulary and structure.</p>
+      <a class="dictionary" href="https://www.amazon.com/Bab-Word-Language-Ethan-Riddle/dp/B0D132SX52/" target="_blank" rel="noopener noreferrer">
+        <span><strong>Bab: The 8 Word Language</strong><small>View the book and purchasing information on Amazon.</small></span>
+        <span class="open">View book ↗</span>
+      </a>
+    </section>
+
+    <section aria-labelledby="press-title">
+      <h2 id="press-title">In the press</h2>
+      <a class="dictionary" href="https://www.scottsdale.org/neighbors/dont-blab-just-bab-scottsdale-teen-invents-new-language/article_cc25541f-07b4-4747-a54f-2d2177a18e08.html" target="_blank" rel="noopener noreferrer">
+        <span><strong>“Don’t blab, just Bab”</strong><small>A Scottsdale.org article about the creation of the language.</small></span>
+        <span class="open">Read article ↗</span>
+      </a>
+    </section>
+
+  </main>
+</body>
+</html>

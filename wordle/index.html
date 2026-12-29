@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A Wordle-style guessing game using the eight words of Bab.">
+  <meta name="theme-color" content="#171d83">
+  <title>Wordle — Bab</title>
+  <link rel="stylesheet" href="../site.css">
+</head>
+<body>
+  <header class="site-nav">
+    <a class="site-brand" href="../index.html">Bab</a>
+    <nav class="site-links" aria-label="Main navigation">
+      <a href="../index.html">Home</a>
+      <a href="index.html" aria-current="page">Wordle</a>
+      <a href="../common/index.html">Dictionaries</a>
+      <a href="../quiz/index.html">Quiz</a>
+      <a href="../unicode/index.html">Unicode</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Bab Wordle</h1>
+    <p class="intro">Find the hidden Bab word in six guesses. Every valid Bab word can be used as a guess, even when it has a different number of letters from the answer.</p>
+
+    <div class="wordle-meta" aria-live="polite">
+      <span>Attempts remaining: <strong id="attemptsLeft">6</strong></span>
+      <span>Words: <strong>8</strong></span>
+    </div>
+
+    <section id="gameBoard" class="wordle-board" aria-label="Guess board"></section>
+
+    <div class="wordle-keyboard" aria-label="On-screen keyboard">
+      <div class="wordle-key-row">
+        <button class="wordle-key" type="button" data-key="a" aria-label="Enter a">a</button>
+        <button class="wordle-key" type="button" data-key="b" aria-label="Enter b">b</button>
+      </div>
+      <div class="wordle-key-row">
+        <button class="wordle-key action" type="button" data-action="delete" aria-label="Delete last letter">ba aba</button>
+        <button class="wordle-key action" type="button" data-action="submit" aria-label="Submit guess">ba bab</button>
+      </div>
+    </div>
+
+    <p id="gameStatus" class="wordle-status" role="status" aria-live="polite">Type a or b, then submit a complete word. You can also use your keyboard.</p>
+
+    <div class="wordle-legend" aria-label="Tile colour key">
+      <span><i class="legend-swatch correct"></i>Correct letter and position</span>
+      <span><i class="legend-swatch present"></i>Correct letter, different position</span>
+      <span><i class="legend-swatch absent"></i>Letter not remaining in the answer</span>
+    </div>
+
+    <div class="actions">
+      <button class="button secondary" id="newGameButton" type="button">New game</button>
+    </div>
+    <p class="section-note">This game adapts the Wordle-style interaction described in <a href="https://www.freecodecamp.org/news/build-a-wordle-clone-in-javascript/" target="_blank" rel="noopener noreferrer">freeCodeCamp’s JavaScript Wordle tutorial</a> for Bab’s eight-word vocabulary.</p>
+    <a class="back" href="../index.html">← Back to the Bab homepage</a>
+  </main>
+
+  <script>
+    "use strict";
+
+    // The eight original Bab words are both the answer list and the valid guess list.
+    const WORDS = ["a", "ab", "ba", "aba", "bab", "abab", "baba", "ababa"];
+    const MAX_ATTEMPTS = 6;
+    const MAX_LENGTH = Math.max(...WORDS.map(word => word.length));
+
+    const board = document.getElementById("gameBoard");
+    const status = document.getElementById("gameStatus");
+    const attemptsLeft = document.getElementById("attemptsLeft");
+    const newGameButton = document.getElementById("newGameButton");
+    const keyButtons = [...document.querySelectorAll(".wordle-key")];
+
+    let answer = "";
+    let attempt = 0;
+    let currentGuess = "";
+    let finished = false;
+    let previousAnswer = "";
+    let usedGuesses = new Set();
+    let tileRows = [];
+
+    function chooseAnswer() {
+      const choices = WORDS.filter(word => word !== previousAnswer);
+      const pool = choices.length ? choices : WORDS;
+      return pool[Math.floor(Math.random() * pool.length)];
+    }
+
+    function buildBoard() {
+      board.replaceChildren();
+      tileRows = [];
+
+      for (let rowIndex = 0; rowIndex < MAX_ATTEMPTS; rowIndex++) {
+        const row = document.createElement("div");
+        row.className = "wordle-row";
+        row.setAttribute("role", "group");
+        row.setAttribute("aria-label", `Guess ${rowIndex + 1}`);
+        const tiles = [];
+
+        for (let columnIndex = 0; columnIndex < MAX_LENGTH; columnIndex++) {
+          const tile = document.createElement("div");
+          tile.className = "letter-tile";
+          tile.setAttribute("aria-label", `Row ${rowIndex + 1}, position ${columnIndex + 1}, empty`);
+          row.appendChild(tile);
+          tiles.push(tile);
+        }
+
+        board.appendChild(row);
+        tileRows.push(tiles);
+      }
+    }
+
+    function setStatus(message, kind = "") {
+      status.textContent = message;
+      status.classList.remove("success", "failure");
+      if (kind) status.classList.add(kind);
+    }
+
+    function paintCurrentGuess() {
+      const row = tileRows[attempt];
+      row.forEach((tile, index) => {
+        const letter = currentGuess[index] || "";
+        tile.textContent = letter;
+        tile.classList.toggle("filled", Boolean(letter));
+        tile.setAttribute("aria-label", `Row ${attempt + 1}, position ${index + 1}, ${letter || "empty"}`);
+      });
+    }
+
+    function addLetter(letter) {
+      if (finished || currentGuess.length >= MAX_LENGTH) return;
+      if (letter !== "a" && letter !== "b") return;
+      currentGuess += letter;
+      paintCurrentGuess();
+      setStatus("Ready when you are. Submit the word to see the clues.");
+    }
+
+    function deleteLetter() {
+      if (finished || currentGuess.length === 0) return;
+      currentGuess = currentGuess.slice(0, -1);
+      paintCurrentGuess();
+      setStatus("Last letter deleted.");
+    }
+
+    // Standard duplicate-aware Wordle scoring, extended to allow guesses of
+    // different lengths. Green matches are consumed before orange matches.
+    function scoreGuess(guess, target) {
+      const result = Array(guess.length).fill("absent");
+      const remaining = Object.create(null);
+
+      for (const letter of target) {
+        remaining[letter] = (remaining[letter] || 0) + 1;
+      }
+
+      for (let index = 0; index < guess.length; index++) {
+        if (index < target.length && guess[index] === target[index]) {
+          result[index] = "correct";
+          remaining[guess[index]] -= 1;
+        }
+      }
+
+      for (let index = 0; index < guess.length; index++) {
+        if (result[index] === "correct") continue;
+        const letter = guess[index];
+        if ((remaining[letter] || 0) > 0) {
+          result[index] = "present";
+          remaining[letter] -= 1;
+        }
+      }
+
+      return result;
+    }
+
+    function lockGame(message, won) {
+      finished = true;
+      keyButtons.forEach(button => { button.disabled = true; });
+      setStatus(message, won ? "success" : "failure");
+    }
+
+    function submitGuess() {
+      if (finished) return;
+      if (!currentGuess) {
+        setStatus("Enter a word before submitting.", "failure");
+        return;
+      }
+      if (!WORDS.includes(currentGuess)) {
+        setStatus("That is not one of the eight words in the Bab word list.", "failure");
+        return;
+      }
+      if (usedGuesses.has(currentGuess)) {
+        setStatus("You have already tried that word. Choose a different guess.", "failure");
+        return;
+      }
+
+      const guess = currentGuess;
+      const feedback = scoreGuess(guess, answer);
+      const row = tileRows[attempt];
+
+      row.forEach((tile, index) => {
+        const letter = guess[index] || "";
+        tile.textContent = letter;
+        tile.classList.remove("filled");
+        if (letter) {
+          tile.classList.add(feedback[index]);
+          tile.setAttribute("aria-label", `Position ${index + 1}: ${letter}, ${feedback[index]}`);
+        }
+      });
+
+      usedGuesses.add(guess);
+      attempt += 1;
+      currentGuess = "";
+      attemptsLeft.textContent = String(MAX_ATTEMPTS - attempt);
+
+      if (guess === answer) {
+        lockGame(`Correct. The Bab word was ${answer}.`, true);
+        return;
+      }
+
+      if (attempt >= MAX_ATTEMPTS) {
+        lockGame(`No guesses remaining. The answer was ${answer}.`, false);
+        return;
+      }
+
+      setStatus("Not quite. Use the clues to make your next guess.");
+    }
+
+    function startNewGame() {
+      previousAnswer = answer;
+      answer = chooseAnswer();
+      attempt = 0;
+      currentGuess = "";
+      finished = false;
+      usedGuesses = new Set();
+      attemptsLeft.textContent = String(MAX_ATTEMPTS);
+      keyButtons.forEach(button => { button.disabled = false; });
+      buildBoard();
+      setStatus("Type a or b, then submit a complete word. You can also use your keyboard.");
+    }
+
+    document.querySelectorAll(".wordle-key[data-key]").forEach(button => {
+      button.addEventListener("click", () => addLetter(button.dataset.key));
+    });
+
+    document.querySelector('[data-action="delete"]').addEventListener("click", deleteLetter);
+    document.querySelector('[data-action="submit"]').addEventListener("click", submitGuess);
+    newGameButton.addEventListener("click", startNewGame);
+
+    document.addEventListener("keydown", event => {
+      if (event.altKey || event.ctrlKey || event.metaKey) return;
+      // Let focused buttons handle Enter/Space through their native click event.
+      if (event.target && typeof event.target.closest === "function" && event.target.closest("button")) return;
+      const key = event.key.toLowerCase();
+
+      if (key === "backspace") {
+        event.preventDefault();
+        deleteLetter();
+      } else if (key === "enter") {
+        event.preventDefault();
+        submitGuess();
+      } else if (key === "a" || key === "b") {
+        event.preventDefault();
+        addLetter(key);
+      }
+    });
+
+    startNewGame();
+  </script>
+</body>
+</html>

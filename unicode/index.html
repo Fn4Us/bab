@@ -1,129 +1,144 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Latin Script to Bab in Unicode</title>
-<style>
-    body {
-        font-family: Arial, sans-serif;
-        margin: 20px;
-        background-image: url("https://8-word-language.org/quiz/sectioned-wall-of-bab.jpg");
-    }
-
-    #main {
-        width: 80%;
-        max-width: 950px;
-        border: 1px gray solid;
-        margin: auto;
-        padding: 10px;
-        background-color: white;
-        border-radius: 10px;
-        box-shadow: 0 4px 25px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
-    }
-
-    .input-container {
-        display: flex;
-        flex-direction: column;
-    }
-
-    textarea {
-        width: calc(100% - 20px); /* Adjusting width to leave space for scrollbar */
-        height: 100px;
-        margin-bottom: 10px;
-        margin-right: 10px; /* Adding margin for spacing */
-        resize: none; /* Preventing resizing */
-    }
-
-    button {
-        padding: 10px 20px;
-        background-color: rgb(231, 182, 19);
-        color: white;
-        border: none;
-        cursor: pointer;
-        align-self: flex-start; /* Aligning button to the left */
-        margin-right: 10px; /* Adding margin for spacing */
-    }
-
-    button:hover {
-        background-color: rgb(204,102,0);
-    }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Convert Latin-script Bab text into the available Unicode forms.">
+  <meta name="theme-color" content="#171d83">
+  <title>Unicode Converter — Bab</title>
+  <link rel="stylesheet" href="../site.css">
 </head>
 <body>
-    <div id="main">
-        <h2>Latin Script to Bab in Unicode</h2>
-        <div class="input-container">
-            <textarea id="inputText" placeholder="Type something here...  ba bab ba ba ab abab..."></textarea>
-            <button onclick="convert()">Convert</button>
+  <header class="site-nav">
+    <a class="site-brand" href="../index.html">Bab</a>
+    <nav class="site-links" aria-label="Main navigation">
+      <a href="../index.html">Home</a>
+      <a href="../wordle/index.html">Wordle</a>
+      <a href="../common/index.html">Dictionaries</a>
+      <a href="../quiz/index.html">Quiz</a>
+      <a href="index.html" aria-current="page">Unicode</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Unicode Converter</h1>
+    <p class="intro">Enter Latin-script Bab text below and convert it to the Unicode forms supported by this tool. The original text remains available for editing.</p>
+
+    <div class="converter-grid">
+      <section aria-labelledby="input-label">
+        <label class="field-label" id="input-label" for="inputText">Latin-script input</label>
+        <textarea class="text-panel" id="inputText" spellcheck="false" placeholder="Type Bab text here…&#10;For example: ba bab ba ba ab abab"></textarea>
+        <div class="actions">
+          <button class="button" id="convertButton" type="button">Convert text</button>
+          <button class="button secondary" id="clearButton" type="button">Clear</button>
         </div>
-        <p id="output"></p>
+      </section>
+
+      <section aria-labelledby="output-label">
+        <label class="field-label" id="output-label" for="outputText">Unicode output</label>
+        <textarea class="text-panel output" id="outputText" readonly placeholder="Your converted text will appear here…"></textarea>
+        <div class="actions">
+          <button class="button secondary" id="copyButton" type="button" disabled>Copy output</button>
+        </div>
+        <p class="status" id="status" role="status" aria-live="polite"></p>
+      </section>
     </div>
 
-    <script>
-  function convert() {
-            var input = document.getElementById("inputText").value;
-            var output = document.getElementById("output");
-            output.innerHTML = convertToConlang(input);
+    <p class="section-note">The converter retains the existing character mappings and dotted-word notation used by the original tool.</p>
+    <a class="back" href="../index.html">← Back to the Bab homepage</a>
+  </main>
+
+  <script>
+    const conversionMap = {
+      "a": "|",
+      "b": "•",
+      "ab": "Ϙ",
+      "ba": "•",
+      "aba": "◻",
+      "bab": "ᔓ",
+      "abab": "ʘ",
+      "baba": "ਠ",
+      "ababa": "↷",
+      ".": "/"
+    };
+
+    const inputText = document.getElementById("inputText");
+    const outputText = document.getElementById("outputText");
+    const copyButton = document.getElementById("copyButton");
+    const status = document.getElementById("status");
+
+    function convertToBab(source) {
+      let output = "";
+      let token = "";
+      let dottedContent = "";
+      let inDottedWord = false;
+
+      const flushToken = () => {
+        if (!token) return;
+        const converted = conversionMap[token.toLowerCase()];
+        output += converted === undefined ? token : converted;
+        token = "";
+      };
+
+      for (const character of source) {
+        if (character === ".") {
+          if (!inDottedWord) {
+            flushToken();
+            inDottedWord = true;
+            dottedContent = "";
+          } else {
+            output += `/${dottedContent}/`;
+            dottedContent = "";
+            inDottedWord = false;
+          }
+        } else if (inDottedWord) {
+          dottedContent += character;
+        } else if (/\s/.test(character)) {
+          flushToken();
+          output += character;
+        } else {
+          token += character;
         }
+      }
 
-        function convertToConlang(text) {
-            var conversionMap = {
-                "a": "|",
-                "b": "•",
-                "ab": "Ϙ",
-                "ba": "•",
-                "aba": "◻",
-                "bab": "ᔓ",
-                "abab": "ʘ",
-                "baba": "ਠ",
-                "ababa": "↷",
-                ".": "/"
-            };
+      if (inDottedWord) {
+        output += `.${dottedContent}`;
+      } else {
+        flushToken();
+      }
 
-            var result = "";
-            var buffer = "";
-            var inDotWord = false;
+      return output;
+    }
 
-            for (var i = 0; i < text.length; i++) {
-                if (text[i] === '.' && !inDotWord) {
-                    inDotWord = true;
-                    buffer += ".";
-                } else if (text[i] === '.' && inDotWord) {
-                    inDotWord = false;
-                    if (buffer.length > 1) {
-                        result += "/" + buffer.substr(1) + "/";
-                    } else {
-                        result += buffer;
-                    }
-                    buffer = "";
-                } else if (text[i] === ' ' && !inDotWord) {
-                    var converted = conversionMap[buffer.toLowerCase()];
-                    if (converted !== undefined) {
-                        result += converted;
-                    } else {
-                        result += buffer;
-                    }
-                    result += " ";
-                    buffer = "";
-                } else {
-                    buffer += text[i];
-                }
-            }
+    document.getElementById("convertButton").addEventListener("click", () => {
+      outputText.value = convertToBab(inputText.value);
+      copyButton.disabled = outputText.value.length === 0;
+      status.textContent = outputText.value ? "Conversion complete." : "Enter some text to convert.";
+    });
 
-            if (!inDotWord) {
-                var converted = conversionMap[buffer.toLowerCase()];
-                if (converted !== undefined) {
-                    result += converted;
-                } else {
-                    result += buffer;
-                }
-            } else {
-                result += buffer;
-            }
+    document.getElementById("clearButton").addEventListener("click", () => {
+      inputText.value = "";
+      outputText.value = "";
+      copyButton.disabled = true;
+      status.textContent = "";
+      inputText.focus();
+    });
 
-            return result.trim();
-        }
-    </script>
+    copyButton.addEventListener("click", async () => {
+      if (!outputText.value) return;
+      try {
+        await navigator.clipboard.writeText(outputText.value);
+        status.textContent = "Output copied to clipboard.";
+      } catch (error) {
+        outputText.focus();
+        outputText.select();
+        status.textContent = "Select the output and copy it using your browser’s copy command.";
+      }
+    });
+
+    inputText.addEventListener("input", () => {
+      status.textContent = "";
+    });
+  </script>
 </body>
 </html>

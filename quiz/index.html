@@ -1,219 +1,214 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="en">
 <head>
-    <title>Bab Quiz</title>
-    <style>
-body {
-background-image: url("sectioned-wall-of-bab.jpg");
-font-family: Helvetica;
-}
-
-#main {
-width: 80%;
-max-width: 950px;
-border: 1px gray solid;
-margin: auto;
-padding: 10px;
-background-color: white;
-border-radius: 10px;
-box-shadow: 0 4px 25px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
-}
-
-#header {
-margin-top: 0;
-border: 2px solid black;
-padding: 5px;
-height: 70px;
-background: rgb(231, 182, 19);
-color: black;
-text-align: center;
-border-radius: 10px;
-}
-
-label {
-display: block;
-}
-
-input {
-width: 300px;
-margin-left: 0px;
-}
-
-input[type="radio"] {
-width: 50px;
-}
-
-#input1 {
-width: 100px;
-margin-left: 0px;
-}
-
-
-button {
-width: 150px;
-margin-top: 20px;
-background: lightgrey;
-border-radius: 10px;
-}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Test your understanding of Bab, the 8 Word Language.">
+  <meta name="theme-color" content="#171d83">
+  <title>Language Quiz — Bab</title>
+  <link rel="stylesheet" href="../site.css">
 </head>
 <body>
-<div id="main">
-<div id="header">
-<h2>Bab quiz</h2>
-</div>
-<h3> 1. Where do adjectives go in relation to nouns? </h3>
-<h5> Adjectives go <input id="input1" type="text" name="q1" placeholder="Before/After" required> the noun </h5>
+  <header class="site-nav">
+    <a class="site-brand" href="../index.html">Bab</a>
+    <nav class="site-links" aria-label="Main navigation">
+      <a href="../index.html">Home</a>
+      <a href="../wordle/index.html">Wordle</a>
+      <a href="../common/index.html">Dictionaries</a>
+      <a href="index.html" aria-current="page">Quiz</a>
+      <a href="../unicode/index.html">Unicode</a>
+    </nav>
+  </header>
 
-<h3> 2. Write the order of a sentence in bab, placing these elements. Object, Subject, Preposition, Verb. </h3>
-<input type="radio" name="question2" id="correct2">Subject, Verb, Object, Preposition<br>
-<input type="radio" name="question2" id="">Subject, Object, Verb, Preposition<br> 
-<input type="radio" name="question2" id="">Preposition, Object, Subject, Verb<br> 
-<input type="radio" name="question2" id="">Subject, Preposition, Object, Verb<br> 
+  <main class="wide">
+    <h1>Language Quiz</h1>
+    <p class="intro">Answer the thirteen questions below to test your understanding of Bab. All questions are required before your score can be calculated.</p>
 
-<h3> 3. What do you do if there is no object in a sentence, but there is still a preposition? </h3>
-<input type="radio" name="question3" id="">Nothing<br>
-<input type="radio" name="question3" id="correct3">Add one more "ba"<br>
-<input type="radio" name="question3" id="">Use the word “ab” to mark it as a preposition<br>
-<input type="radio" name="question3" id="">You can’t make a sentence like that<br>
+    <form id="quizForm">
+      <div class="quiz-list">
+        <fieldset class="question">
+          <legend><span class="question-number">01.</span>Where do adjectives go in relation to nouns?</legend>
+          <input class="short-answer" type="text" name="q1" placeholder="Before or after?" autocomplete="off" required>
+        </fieldset>
 
-<h3> 4. How do you say "I" in a sentence? </h3> 
-<input type="radio" name="question4" id="correct4">ab a<br>
-<input type="radio" name="question4" id="">ab<br>
-<input type="radio" name="question4" id="">ababa<br>
-<input type="radio" name="question4" id="">Nothing<br>
+        <fieldset class="question">
+          <legend><span class="question-number">02.</span>Write the order of a sentence in Bab, placing these elements: object, subject, preposition, verb.</legend>
+          <div class="answer-list">
+            <label class="answer-option"><input type="radio" name="q2" value="a" required>Subject, Verb, Object, Preposition</label>
+            <label class="answer-option"><input type="radio" name="q2" value="b">Subject, Object, Verb, Preposition</label>
+            <label class="answer-option"><input type="radio" name="q2" value="c">Preposition, Object, Subject, Verb</label>
+            <label class="answer-option"><input type="radio" name="q2" value="d">Subject, Preposition, Object, Verb</label>
+          </div>
+        </fieldset>
 
-<h3>5. What do you put in the subject if the listener/you is doing the action? </h3>
-<input type="radio" name="question5" id="">ab<br>
-<input type="radio" name="question5" id="">ababa<br>
-<input type="radio" name="question5" id="correct5">Nothing<br>
-<input type="radio" name="question5" id="">You can't use sentences with you<br>
+        <fieldset class="question">
+          <legend><span class="question-number">03.</span>What do you do if there is no object in a sentence, but there is still a preposition?</legend>
+          <div class="answer-list">
+            <label class="answer-option"><input type="radio" name="q3" value="a" required>Nothing</label>
+            <label class="answer-option"><input type="radio" name="q3" value="b">Add one more “ba”</label>
+            <label class="answer-option"><input type="radio" name="q3" value="c">Use the word “ab” to mark it as a preposition</label>
+            <label class="answer-option"><input type="radio" name="q3" value="d">You cannot make a sentence like that</label>
+          </div>
+        </fieldset>
 
-<h3> 6. What is this number? .a a a a a a a a a. </h3>
-<input type="radio" name="question6" id="">14<br>
-<input type="radio" name="question6" id="correct6">9<br>
-<input type="radio" name="question6" id="">6<br>
-<input type="radio" name="question6" id="">10<br>
+        <fieldset class="question">
+          <legend><span class="question-number">04.</span>How do you say “I” in a sentence?</legend>
+          <div class="answer-list">
+            <label class="answer-option"><input type="radio" name="q4" value="a" required>ab a</label>
+            <label class="answer-option"><input type="radio" name="q4" value="b">ab</label>
+            <label class="answer-option"><input type="radio" name="q4" value="c">ababa</label>
+            <label class="answer-option"><input type="radio" name="q4" value="d">Nothing</label>
+          </div>
+        </fieldset>
 
-<h3> 7. Which of the following is using .XXX XXX. Incorrectly? </h3>
-<input type="radio" name="question7" id="">ab abab .a a a.<br>
-<input type="radio" name="question7" id="">bab .a bab.<br>
-<input type="radio" name="question7" id="correct7">ab .a a a.<br>
-<input type="radio" name="question7" id="">a abab .a baba.<br>
+        <fieldset class="question">
+          <legend><span class="question-number">05.</span>What do you put in the subject if the listener (you) is doing the action?</legend>
+          <div class="answer-list">
+            <label class="answer-option"><input type="radio" name="q5" value="a" required>ab</label>
+            <label class="answer-option"><input type="radio" name="q5" value="b">ababa</label>
+            <label class="answer-option"><input type="radio" name="q5" value="c">Nothing</label>
+            <label class="answer-option"><input type="radio" name="q5" value="d">You cannot use sentences with “you”</label>
+          </div>
+        </fieldset>
 
-<h3> 8. What word is used for the future tense? </h3>
-<input id="input8" type="text" name="q8" placeholder="Input answer" required><br><br>
+        <fieldset class="question">
+          <legend><span class="question-number">06.</span>What number is represented by <strong>.a a a a a a a a a.</strong>?</legend>
+          <div class="answer-list">
+            <label class="answer-option"><input type="radio" name="q6" value="a" required>14</label>
+            <label class="answer-option"><input type="radio" name="q6" value="b">9</label>
+            <label class="answer-option"><input type="radio" name="q6" value="c">6</label>
+            <label class="answer-option"><input type="radio" name="q6" value="d">10</label>
+          </div>
+        </fieldset>
 
-<h3> 9. What word changes another word’s part of speech? (i.e noun to adjective, adjective to verb)</h3>
-<input id="input9" type="text" name="q9" placeholder="Input answer" required><br><br>
+        <fieldset class="question">
+          <legend><span class="question-number">07.</span>Which of the following uses <strong>.XXX XXX.</strong> incorrectly?</legend>
+          <div class="answer-list">
+            <label class="answer-option"><input type="radio" name="q7" value="a" required>ab abab .a a a.</label>
+            <label class="answer-option"><input type="radio" name="q7" value="b">bab .a bab.</label>
+            <label class="answer-option"><input type="radio" name="q7" value="c">ab .a a a.</label>
+            <label class="answer-option"><input type="radio" name="q7" value="d">a abab .a baba.</label>
+          </div>
+        </fieldset>
 
-<h3> 10. How do you ask a yes or no question?</h3>
-<input type="radio" name="question10" id="">Put "a a" at the end of the sentence<br>
-<input type="radio" name="question10" id="correct10">Put "a a" in the place of the preposition<br>
-<input type="radio" name="question10" id="">Put "a a" in the place of the object<br>
-<input type="radio" name="question10" id="">Put "a a" in the place of the subject<br>
+        <fieldset class="question">
+          <legend><span class="question-number">08.</span>What word is used for the future tense?</legend>
+          <input class="short-answer" type="text" name="q8" placeholder="Enter the Bab word" autocomplete="off" required>
+        </fieldset>
 
-<h3> 11. What phrase do you use to continue or to create meaning a sentence?</h3>
-<input id="input11" type="text" name="q11" placeholder="Input answer" required><br><br>
+        <fieldset class="question">
+          <legend><span class="question-number">09.</span>What word changes another word’s part of speech (for example, noun to adjective or adjective to verb)?</legend>
+          <input class="short-answer" type="text" name="q9" placeholder="Enter the Bab word" autocomplete="off" required>
+        </fieldset>
 
-<h3> 12. What word do you use to make "or" statements?</h3>
-<input id="input12" type="text" name="q12" placeholder="Input answer" required><br><br>
+        <fieldset class="question">
+          <legend><span class="question-number">10.</span>How do you ask a yes-or-no question?</legend>
+          <div class="answer-list">
+            <label class="answer-option"><input type="radio" name="q10" value="a" required>Put “a a” at the end of the sentence</label>
+            <label class="answer-option"><input type="radio" name="q10" value="b">Put “a a” in the place of the preposition</label>
+            <label class="answer-option"><input type="radio" name="q10" value="c">Put “a a” in the place of the object</label>
+            <label class="answer-option"><input type="radio" name="q10" value="d">Put “a a” in the place of the subject</label>
+          </div>
+        </fieldset>
 
-<h3> 13. Give any common greeting.</h3>
-<input id="input13" type="text" name="q13" placeholder="Input answer" required><br><br>
+        <fieldset class="question">
+          <legend><span class="question-number">11.</span>What phrase do you use to continue or create meaning in a sentence?</legend>
+          <input class="short-answer" type="text" name="q11" placeholder="Enter the Bab phrase" autocomplete="off" required>
+        </fieldset>
 
-<button type="submit" value="Submit" onclick="result()" id="submitBtn" style="display: block;">Submit Answers</button>
+        <fieldset class="question">
+          <legend><span class="question-number">12.</span>What word do you use to make “or” statements?</legend>
+          <input class="short-answer" type="text" name="q12" placeholder="Enter the Bab word or phrase" autocomplete="off" required>
+        </fieldset>
 
-<p><span id="grade"></span></p>
-<p> <span id="grade2"></span> </p>
-<a href="https://8-word-language.org/quiz">
-    <button id="restartBtn" style="display: none;">Restart Quiz</button>
-</a>
-<script>
-function result() {
-	var score=0;
-    var inputValue = document.getElementById('input1').value.toLowerCase();
-    if (inputValue==="after") 
-    {
-	score++;
-    }
-    if (document.getElementById('correct2').checked) 
-    {
-	score++;
-    }
-    if (document.getElementById('correct3').checked) 
-    {
-	score++;
-    }
-    if (document.getElementById('correct4').checked) 
-    {
-	score++;
-    }
-    if (document.getElementById('correct5').checked) 
-    {
-	score++;
-    }
-    if (document.getElementById('correct6').checked) 
-    {
-	score++;
-    }
-    if (document.getElementById('correct7').checked) 
-    {
-	score++;
-    }
-	var inputValue = document.getElementById('input8').value.toLowerCase();
-    if (inputValue==="ababa") 
-    {
-	score++;
-    }
-    var inputValue = document.getElementById('input9').value.toLowerCase();
-    if (inputValue==="a") 
-    {
-	score++;
-    }
-    if (document.getElementById('correct10').checked) 
-    {
-	score++;
-    }
-	var inputValue = document.getElementById('input11').value.toLowerCase();
-    if (inputValue==="a:") 
-    {
-	score++;
-    }
-    var inputValue = document.getElementById('input12').value.toLowerCase();
-    if (inputValue === "ababa" || inputValue === "ababa a:" || inputValue === "a:")
-    {
-	score++;
-    }
-    var inputValue = document.getElementById('input13').value.toLowerCase();
-    if (inputValue === "bab" || inputValue === "ba a bab" || inputValue === "bab!" || inputValue === "ba a bab!")
-    {
-	score++;
-    }
-    
-    
-    document.getElementById("grade").innerHTML = "Your score is "+ score +"/13";
-    
-    
-    let result2 = "";
-        if (score === 0) {
-            result2 = "I don't think you read the book";
-        } else if (score < 6) {
-            result2 = "You need to spend more time. Try again.";
-        } else if (score < 11) {
-            result2 = "You are so close to fluency, Try again.";
-        } else if (score >= 11) {
-            result2 = "Excellent! You are now a speaker of bab!";
-        } 
+        <fieldset class="question">
+          <legend><span class="question-number">13.</span>Give any common greeting.</legend>
+          <input class="short-answer" type="text" name="q13" placeholder="Enter a Bab greeting" autocomplete="off" required>
+        </fieldset>
+      </div>
 
-        document.getElementById("grade2").innerHTML = result2;
-        document.getElementById("submitBtn").style.display = "none";
+      <div class="actions">
+        <button class="button" type="submit">Submit answers</button>
+        <button class="button secondary" type="reset">Start over</button>
+      </div>
+    </form>
 
-    if (score < 11) {
-    document.getElementById("restartBtn").style.display = "block";
-	}
-    
-    }
-    </script>
-    </body>
-    </html>
+    <section id="result" class="result" aria-live="polite" aria-atomic="true">
+      <h2>Your result</h2>
+      <p id="score" class="result-score"></p>
+      <p id="feedback"></p>
+      <div class="actions"><button class="button secondary" id="retryButton" type="button">Try again</button></div>
+    </section>
+
+  </main>
+
+  <script>
+    const quizForm = document.getElementById("quizForm");
+    const resultPanel = document.getElementById("result");
+    const scoreText = document.getElementById("score");
+    const feedbackText = document.getElementById("feedback");
+
+    const acceptedTextAnswers = {
+      q1: ["after"],
+      q8: ["ababa"],
+      q9: ["a"],
+      q11: ["a:"],
+      q12: ["ababa", "ababa a:", "a:"],
+      q13: ["bab", "ba a bab", "bab!", "ba a bab!"]
+    };
+
+    const correctChoices = {
+      q2: "a",
+      q3: "b",
+      q4: "a",
+      q5: "c",
+      q6: "b",
+      q7: "c",
+      q10: "b"
+    };
+
+    quizForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (!quizForm.reportValidity()) return;
+
+      const answers = new FormData(quizForm);
+      let score = 0;
+
+      for (const [name, accepted] of Object.entries(acceptedTextAnswers)) {
+        const answer = String(answers.get(name) || "").trim().toLowerCase();
+        if (accepted.includes(answer)) score++;
+      }
+
+      for (const [name, correct] of Object.entries(correctChoices)) {
+        if (answers.get(name) === correct) score++;
+      }
+
+      let feedback;
+      if (score === 0) {
+        feedback = "I don't think you read the book.";
+      } else if (score < 6) {
+        feedback = "You need to spend more time with the language. Try again.";
+      } else if (score < 11) {
+        feedback = "You are close to fluency. Review the material and try again.";
+      } else {
+        feedback = "Excellent. You are now a speaker of Bab!";
+      }
+
+      scoreText.textContent = `Your score: ${score}/13`;
+      feedbackText.textContent = feedback;
+      resultPanel.classList.add("visible");
+      resultPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+
+    document.getElementById("retryButton").addEventListener("click", () => {
+      quizForm.reset();
+      resultPanel.classList.remove("visible");
+      quizForm.querySelector("input").focus();
+    });
+
+    quizForm.addEventListener("reset", () => {
+      resultPanel.classList.remove("visible");
+    });
+  </script>
+</body>
+</html>
